@@ -6,43 +6,52 @@ Welcome to the libjsn wiki!
 
 | 类型        | 说明           | 例子  |
 | ------------- |:-------------:| -----:|
-| JSON_TYPE_OBJECT | 对象 | {"name":"string value"} |
-| JSON_TYPE_ARRAY  | 数组 | [1,2,3,4] |
-| JSON_TYPE_STRING | 字符串 | "string" |
-| JSON_TYPE_INT | 整数 | 123 |
-| JSON_TYPE_FLOAT | 浮点数 | 1.23 |
-| JSON_TYPE_TRUE |  真值 |
-| JSON_TYPE_FALSE | 假值 |
-| JSON_TYPE_NULL | 空值 |
+| **JSON_TYPE_OBJECT** | 对象 | {"name":"string value"} |
+| **JSON_TYPE_ARRAY**  | 数组 | [1,2,3,4] |
+| **JSON_TYPE_STRING** | 字符串 | "string" |
+| **JSON_TYPE_INT** | 整数 | 123 |
+| **JSON_TYPE_FLOAT** | 浮点数 | 1.23 |
+| **JSON_TYPE_TRUE** |  真值 |
+| **JSON_TYPE_FALSE** | 假值 |
+| **JSON_TYPE_NULL** | 空值 |
 
->JSON_TYPE_OBJECT和JSON_TYPE_ARRAY包含子节点。
+>**JSON_TYPE_OBJECT**和**JSON_TYPE_ARRAY**包含子节点。
 
 ###类型判断
 **JSONNodeType json_node_get_type(JSONNode *)** 可以获取JSONNode的类型。也可以使用下面这些宏定义来判断。
 
-* json_node_is_object
-* json_node_is_array
-* json_node_is_int
-* json_node_is_string
-* json_node_is_float
-* json_node_is_true
-* json_node_is_false
-* json_node_is_null
-* json_node_is_number
+    * json_node_is_object
+    * json_node_is_array
+    * json_node_is_int
+    * json_node_is_string
+    * json_node_is_float
+    * json_node_is_true
+    * json_node_is_false
+    * json_node_is_null
+    * json_node_is_number
 
 ###节点名
 object里面的子节点具有名字。使用 **const char *json_node_get_name(JSONNode *)** 获取该名字。对于没有名字的节点，比如数组里的节点，或者根object本身，该函数返回NULL。
 
 ###提取子节点
-对象(JSON_TYPE_OBJECT)和数组(JSON_TYPE_ARRAY)节点拥有子节点，使用 **JList *json_node_get_children(JSONNode *)** 获取子节点的列表。对于其他类型的节点，该函数永远返回NULL。
+对象(JSON_TYPE_OBJECT)和数组(JSON_TYPE_ARRAY)节点拥有子节点，使用 
 
-object也可以使用 **json_object_get(JSONNode *, const char *)** 函数根据子节点名字获取子节点。未找到返回NULL。
+    JList *json_node_get_children(JSONNode *)
+
+获取子节点的列表。对于其他类型的节点，该函数永远返回NULL。
+
+object也可以使用
+
+    JSONNode *json_object_get(JSONNode *, const char *)
+
+函数根据子节点名字获取子节点。未找到返回NULL。
 
 ###提取节点值。
 对于整数(JSON_TYPE_INT)、浮点数(JSON_TYPE_FLOAT)和字符串(JSON_TYPE_STRING)类型的节点。使用下面三个函数分别获取他们的具体值。
-* int64_t json_int_get(JSONNOde *)
-* double json_float_get(JSONNode *)
-* const char *json_string_get(JSONNode *)
+
+    * int64_t json_int_get(JSONNOde *)
+    * double json_float_get(JSONNode *)
+    * const char *json_string_get(JSONNode *)
 
 ###解析字符串
     JSONNode *json_loads_from_data(const char *)
