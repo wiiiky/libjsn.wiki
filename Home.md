@@ -31,7 +31,11 @@ Welcome to the libjsn wiki!
     * json_node_is_number
 
 ###节点名
-object里面的子节点具有名字。使用 **const char *json_node_get_name(JSONNode *)** 获取该名字。对于没有名字的节点，比如数组里的节点，或者根object本身，该函数返回NULL。
+object里面的子节点具有名字。使用
+
+    const char *json_node_get_name(JSONNode *)
+
+获取该名字。对于没有名字的节点，比如数组里的节点，或者根object本身，该函数返回NULL。
 
 ###提取子节点
 对象(JSON_TYPE_OBJECT)和数组(JSON_TYPE_ARRAY)节点拥有子节点，使用 
