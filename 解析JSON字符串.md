@@ -73,7 +73,7 @@
 
     NULL={
 	    name=wiky
-            male=TRUE
+        male=TRUE
 	    age=123
 	    title=[
 		    NULL=developer
