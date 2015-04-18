@@ -118,6 +118,6 @@ object也可以使用
 ###范例
 [解析JSON格式的字符串](https://github.com/wiiiky/libjsn/wiki/%E8%A7%A3%E6%9E%90JSON%E5%AD%97%E7%AC%A6%E4%B8%B2)
 
-从文件中解析JSON
+[从文件中解析JSON](https://github.com/wiiiky/libjsn/wiki/%E8%A7%A3%E6%9E%90JSON%E6%96%87%E4%BB%B6)
 
 [创建JSON结构](https://github.com/wiiiky/libjsn/wiki/%E5%88%9B%E5%BB%BAJSON%E7%BB%93%E6%9E%84)
