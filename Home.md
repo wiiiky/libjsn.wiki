@@ -71,3 +71,51 @@ object也可以使用
     void json_node_free(JSONNode *)
 
 该函数会递归释放所有子节点，因此一个完整的JSON结构只需要对根节点调用一次。
+
+###创建JSON节点
+
+    * JSONNode *json_create_object(void);
+    * JSONNode *json_create_array(void);
+    * JSONNode *json_create_int(int64_t integer);
+    * JSONNode *json_create_float(double floating);
+    * JSONNode *json_create_string(const char *data);
+    * JSONNode *json_create_string_take(char *data);
+    * JSONNode *json_create_string_with_len(const char *data, unsigned int len);
+    * JSONNode *json_create_true(void);
+    * JSONNode *json_create_false(void);
+    * JSONNode *json_create_null(void);
+
+分别创建不同类别的JSON节点。
+
+###添加子节点
+对于对象(**JSON_TYPE_OBJECT**)和数组(**JSON_TYPE_ARRAY**)类型的节点，可以添加子节点。
+
+    * void json_object_put_string(JSONNode * node, const char *name, const char *string);
+    * void json_object_put_int(JSONNode * node, const char *name, int64_t integer);
+    * void json_object_put_float(JSONNode * node, const char *name, double floating);
+    * void json_object_put_true(JSONNode * node, const char *name);
+    * void json_object_put_false(JSONNode * node, const char *name);
+    * void json_object_put_null(JSONNode * node, const char *name);
+    * void json_object_put_array(JSONNode * node, const char *name, JSONNode * array);
+    * void json_object_put_object(JSONNode * node, const char *name, JSONNode * object);
+
+    * void json_array_add_string(JSONNode * node, const char *string);
+    * void json_array_add_int(JSONNode * node, int64_t integer);
+    * void json_array_add_float(JSONNode * node, double floating);
+    * void json_array_add_true(JSONNode * node);
+    * void json_array_add_false(JSONNode * node);
+    * void json_array_add_null(JSONNode * node);
+    * void json_array_add_object(JSONNode * node, JSONNode * object);
+    * void json_array_add_array(JSONNode * node, JSONNode * array);
+
+###生成格式化的字符串
+可以将JSONNode结构输出为字符串形式。
+
+    char *json_node_to_string(JSONNode *)
+
+该函数返回一个新分配的字符串。需要在使用结束后释放(**free**)。
+
+###范例
+    * 解析JSON格式的字符串
+    * 从文件中解析JSON
+    * 生成JSON结构
