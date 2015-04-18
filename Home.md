@@ -69,3 +69,5 @@ object也可以使用
 
 ###释放资源
     void json_node_free(JSONNode *)
+
+该函数会递归释放所有子节点，因此一个完整的JSON结构只需要对根节点调用一次。
