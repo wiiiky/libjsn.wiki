@@ -116,7 +116,7 @@ object也可以使用
 该函数返回一个新分配的字符串。需要在使用结束后释放(**free**)。
 
 ###范例
-解析JSON格式的字符串
+[解析JSON格式的字符串](https://github.com/wiiiky/libjsn/wiki/%E8%A7%A3%E6%9E%90JSON%E5%AD%97%E7%AC%A6%E4%B8%B2)
 
 从文件中解析JSON
 
