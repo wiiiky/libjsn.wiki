@@ -111,7 +111,7 @@ object也可以使用
 ###生成格式化的字符串
 可以将JSONNode结构输出为字符串形式。
 
-    char *json_node_to_string(JSONNode *)
+    char *json_node_dumps(JSONNode *)
 
 该函数返回一个新分配的字符串。需要在使用结束后释放(**free**)。
 
