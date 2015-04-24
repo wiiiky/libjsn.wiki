@@ -12,7 +12,7 @@
             printf("fail to load 1.json\n");
             return -1;
         }
-        char *string=json_node_to_string(root);
+        char *string=json_node_dumps(root);
         printf("%s\n",string);
         free(string);
         json_node_free(root);
